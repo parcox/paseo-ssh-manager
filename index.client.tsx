@@ -69,11 +69,11 @@ function SshSettingsBody({ theme }: PluginSurfaceProps) {
   const current = String(values.monitorInterval);
   return (
     <View style={{ gap: 16, backgroundColor: theme.colors.surface0 }}>
-      <SettingsSection title={tr("Appearance")}>
+      <SettingsSection title={tr("appearance")}>
         <SettingsCard>
           <SettingsSelect
-            label={tr("Theme")}
-            hint={tr("MobaXterm: uses MobaXterm's dark colors. Paseo: follows the app theme.")}
+            label={tr("theme")}
+            hint={tr("mobaxterm_uses_mobaxterm_s_dark_colors_paseo_follows_the_app")}
             value={values.appearance}
             options={[
               { label: "Paseo", value: "paseo" },
@@ -82,14 +82,14 @@ function SshSettingsBody({ theme }: PluginSurfaceProps) {
             onValueChange={(v) => void settings.save({ ...values, appearance: v as "mobaxterm" | "paseo" }, settings.revision)}
           />
           <SettingsSwitch
-            label={tr("Hide the sidebar")}
-            hint={tr("The sidebar (sessions / SFTP) is hidden and slides back in when the mouse reaches the left edge.")}
+            label={tr("hide_the_sidebar")}
+            hint={tr("the_sidebar_sessions_sftp_is_hidden_and_slides_back_in_when")}
             value={values.sidebarAutoHide}
             onValueChange={(v) => void settings.save({ ...values, sidebarAutoHide: v }, settings.revision)}
           />
           <SettingsSwitch
             label="Remote monitoring"
-            hint={tr("Status bar at the bottom (CPU, RAM, network, uptime, users, disks).")}
+            hint={tr("status_bar_at_the_bottom_cpu_ram_network_uptime_users_disks")}
             value={values.remoteMonitoring}
             onValueChange={(v) => void settings.save({ ...values, remoteMonitoring: v }, settings.revision)}
           />
@@ -98,27 +98,27 @@ function SshSettingsBody({ theme }: PluginSurfaceProps) {
       <SettingsSection title="Terminal">
         <SettingsCard>
           <SettingsSelect
-            label={tr("Font size")}
-            hint={tr("Also: Ctrl + wheel, Ctrl + / Ctrl - in the terminal.")}
+            label={tr("font_size")}
+            hint={tr("also_ctrl_wheel_ctrl_ctrl_in_the_terminal")}
             value={String(values.terminalFontSize)}
             options={["10", "11", "12", "13", "14", "15", "16", "18", "20", "22", "24"].map((v) => ({ label: `${v} px`, value: v }))}
             onValueChange={(v) => void settings.save({ ...values, terminalFontSize: Number(v) }, settings.revision)}
           />
           <SettingsSwitch
-            label={tr("Confirm closing a session")}
-            hint={tr("Asks \"Close the session?\" before closing a terminal tab.")}
+            label={tr("confirm_closing_a_session")}
+            hint={tr("asks_close_the_session_before_closing_a_terminal_tab")}
             value={values.confirmClose}
             onValueChange={(v) => void settings.save({ ...values, confirmClose: v }, settings.revision)}
           />
           <SettingsSwitch
-            label={tr("Copy on select")}
-            hint={tr("Like MobaXterm: selecting text copies it to the clipboard.")}
+            label={tr("copy_on_select")}
+            hint={tr("like_mobaxterm_selecting_text_copies_it_to_the_clipboard")}
             value={values.copyOnSelect}
             onValueChange={(v) => void settings.save({ ...values, copyOnSelect: v }, settings.revision)}
           />
           <SettingsSwitch
-            label={tr("Right click to paste")}
-            hint={tr("Like MobaXterm: right click (and middle click) pastes the clipboard.")}
+            label={tr("right_click_to_paste")}
+            hint={tr("like_mobaxterm_right_click_and_middle_click_pastes_the_clipb")}
             value={values.rightClickPaste}
             onValueChange={(v) => void settings.save({ ...values, rightClickPaste: v }, settings.revision)}
           />
@@ -127,8 +127,8 @@ function SshSettingsBody({ theme }: PluginSurfaceProps) {
       <SettingsSection title="Monitoring">
         <SettingsCard>
           <SettingsSelect
-            label={tr("Refresh rate")}
-            hint={tr("Interval between two CPU / RAM / network / disk samples of the selected server.")}
+            label={tr("refresh_rate")}
+            hint={tr("interval_between_two_cpu_ram_network_disk_samples_of_the_sel")}
             value={(INTERVALS as readonly string[]).includes(current) ? current : "5"}
             options={INTERVALS.map((v) => ({ label: `${v} s`, value: v }))}
             onValueChange={(v) => void settings.save({ ...values, monitorInterval: Number(v) }, settings.revision)}
@@ -154,7 +154,7 @@ export default function contribute(client: PluginClientContext) {
     client.addSettingsScreen({ id: "ssh-settings", title: "SSH Manager", icon: "SquareTerminal", Component: SshSettings }),
     client.addCommandCenterItem({
       id: "ssh-open-page",
-      title: messages.message("All my SSH sessions"),
+      title: messages.message("all_my_ssh_sessions"),
       icon: "SquareTerminal",
       keywords: ["ssh", "server", "mobaxterm", "sftp", "terminal"],
       context: "global",
@@ -162,7 +162,7 @@ export default function contribute(client: PluginClientContext) {
     }),
     client.addCommandCenterItem({
       id: "ssh-open-panel",
-      title: messages.message("Open the SSH panel in this workspace"),
+      title: messages.message("open_the_ssh_panel_in_this_workspace"),
       icon: "SquareTerminal",
       keywords: ["ssh", "sftp", "files", "multi-exec"],
       context: "workspace",

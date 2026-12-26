@@ -23,7 +23,7 @@ export function ToolPage({ s, icon, color, title, onClose, children }: { s: Styl
         <Text style={[s.text, { fontWeight: "600", flex: 1 }]} numberOfLines={1}>
           {title}
         </Text>
-        <IconBtn s={s} icon="X" label={tr("Close and return to the sessions")} onPress={onClose} />
+        <IconBtn s={s} icon="X" label={tr("close_and_return_to_the_sessions")} onPress={onClose} />
       </View>
       <ScrollView style={{ flex: 1 }} contentContainerStyle={{ alignItems: "stretch" }}>
         {children}

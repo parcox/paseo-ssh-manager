@@ -89,7 +89,7 @@ function MobileKeys({
   const arrow = (c: string) => (appCursor ? `\x1bO${c}` : `\x1b[${c}`);
   const keys: { label: string; icon?: string; active?: boolean; press(): void }[] = [
     { label: "", icon: keyboardOpen ? "KeyboardOff" : "Keyboard", active: keyboardOpen, press: onToggleKeyboard },
-    { label: tr("Esc"), press: () => onKey("\x1b") },
+    { label: tr("esc"), press: () => onKey("\x1b") },
     { label: "Tab", press: () => onKey("\t") },
     { label: "Ctrl", active: ctrl, press: onToggleCtrl },
     { label: "Alt", active: alt, press: onToggleAlt },
@@ -519,7 +519,7 @@ export function TerminalView({
 
   const pasteClipboard = async () => {
     const text = await readClipboard();
-    if (text === null) toast.show(tr("The browser blocks clipboard reads: use Ctrl+V."), { variant: "warning" });
+    if (text === null) toast.show(tr("the_browser_blocks_clipboard_reads_use_ctrl_v"), { variant: "warning" });
     else paste(text);
     input.current?.focus();
   };
@@ -743,7 +743,7 @@ export function TerminalView({
             ref={searchInput}
             value={query}
             onChangeText={setQuery}
-            placeholder={tr("Search...")}
+            placeholder={tr("search")}
             placeholderTextColor={s.c.foregroundMuted}
             autoCapitalize="none"
             autoCorrect={false}
@@ -841,7 +841,7 @@ export function TerminalView({
           autoCapitalize="none"
           autoCorrect={false}
           spellCheck={false}
-          accessibilityLabel={tr("Terminal input")}
+          accessibilityLabel={tr("terminal_input")}
           style={
             Platform.OS === "web"
               ? { position: "absolute", left: 0, bottom: 0, width: 1, height: 1, opacity: 0 }
@@ -914,9 +914,9 @@ export function TerminalView({
         autoCorrect={false}
         autoComplete="off"
         spellCheck={false}
-        placeholder={tr("Tap here to type")}
+        placeholder={tr("tap_here_to_type")}
         placeholderTextColor={s.c.foregroundMuted}
-        accessibilityLabel={tr("Terminal input")}
+        accessibilityLabel={tr("terminal_input")}
         // Invisible: it only receives the keyboard (a tap on the terminal or the keyboard key focuses it).
         // fontSize 16 keeps iOS from zooming the page when it gets the focus.
         style={{ position: "absolute", left: 0, bottom: 0, width: 2, height: 2, opacity: 0, fontSize: 16, color: "transparent" }}

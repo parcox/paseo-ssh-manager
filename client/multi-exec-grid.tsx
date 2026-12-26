@@ -79,18 +79,18 @@ export function MultiExecGrid({
         <Icon name="Layers" size={16} color={focused ? s.x.green : s.c.foregroundMuted} />
         <Text style={[s.text, { fontWeight: "600", flex: 1 }]} numberOfLines={1}>
           {focused
-            ? tr("Multi-exec: what you type goes to {{length}}/{{n}} terminal(s) (Ctrl+V or Shift+Insert to paste)", { length: targets.length, n: n })
-            : tr("Multi-exec paused: click in the grid to resume typing")}
+            ? tr("multi_exec_what_you_type_goes_to_length_n_terminal_s_ctrl_v", { length: targets.length, n: n })
+            : tr("multi_exec_paused_click_in_the_grid_to_resume_typing")}
         </Text>
         <Btn s={s} compact icon="ClipboardPaste" label="Multi-paste" onPress={() => setPasteOpen(true)} />
-        <Btn s={s} compact danger icon="X" label={tr("Leave multi-exec mode")} onPress={exit} />
+        <Btn s={s} compact danger icon="X" label={tr("leave_multi_exec_mode")} onPress={exit} />
       </View>
 
       <View style={{ flex: 1 }} onLayout={(e) => setArea({ width: e.nativeEvent.layout.width, height: e.nativeEvent.layout.height })}>
         {n === 0 ? (
           <View style={{ flex: 1, alignItems: "center", justifyContent: "center", gap: 8 }}>
             <Icon name="SquareTerminal" size={32} color={s.c.foregroundMuted} />
-            <Text style={s.muted}>{tr("No SSH terminal open. Open sessions (right-click a folder: open all sessions).")}</Text>
+            <Text style={s.muted}>{tr("no_ssh_terminal_open_open_sessions_right_click_a_folder_open")}</Text>
           </View>
         ) : (
           <ScrollView style={{ flex: 1 }} contentContainerStyle={{ flexDirection: "row", flexWrap: "wrap" }} scrollEnabled={narrow}>
@@ -122,7 +122,7 @@ export function MultiExecGrid({
                     />
                   </View>
                   <View style={[s.row, { height: footer, paddingHorizontal: 6, backgroundColor: s.c.surface1 }]}>
-                    <Check s={s} checked={isExcluded} onToggle={() => toggle(t.id)} label={tr("Exclude \"{{name}}\" from MultiExec mode", { name: name })} />
+                    <Check s={s} checked={isExcluded} onToggle={() => toggle(t.id)} label={tr("exclude_name_from_multiexec_mode", { name: name })} />
                   </View>
                 </View>
               );
@@ -153,8 +153,8 @@ export function MultiExecGrid({
         autoCapitalize="none"
         autoCorrect={false}
         spellCheck={false}
-        accessibilityLabel={tr("Multi-exec input")}
-        placeholder={Platform.OS === "web" && !narrow ? undefined : tr("Input sent to all terminals")}
+        accessibilityLabel={tr("multi_exec_input")}
+        placeholder={Platform.OS === "web" && !narrow ? undefined : tr("input_sent_to_all_terminals")}
         placeholderTextColor={s.c.foregroundMuted}
         style={
           Platform.OS === "web" && !narrow
@@ -178,14 +178,14 @@ export function MultiExecGrid({
               textAlignVertical="top"
               style={[s.modal.input, { minHeight: 140, fontFamily: MONO, fontSize: 12 }]}
             />
-            <Check s={s.modal} checked={pasteEnter} onToggle={() => setPasteEnter(!pasteEnter)} label={tr("Press Enter after pasting")} />
+            <Check s={s.modal} checked={pasteEnter} onToggle={() => setPasteEnter(!pasteEnter)} label={tr("press_enter_after_pasting")} />
             <View style={[s.modal.row, { gap: 8, justifyContent: "flex-end" }]}>
-              <Btn s={s.modal} label={tr("Cancel")} onPress={() => setPasteOpen(false)} />
+              <Btn s={s.modal} label={tr("cancel")} onPress={() => setPasteOpen(false)} />
               <Btn
                 s={s.modal}
                 primary
                 icon="ClipboardPaste"
-                label={tr("Paste everywhere")}
+                label={tr("paste_everywhere")}
                 disabled={!pasteText}
                 onPress={() => {
                   send(pasteText.replace(/\r?\n/g, "\r") + (pasteEnter ? "\r" : ""));

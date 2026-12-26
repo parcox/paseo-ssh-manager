@@ -50,11 +50,11 @@ export function SplitView({
           <Icon name="SquareTerminal" size={12} color={tab?.color || s.x.ssh} />
           <Pressable onPress={() => setPicking(i)} style={[s.row, { gap: 4, flex: 1 }]}>
             <Text selectable={false} numberOfLines={1} style={{ color: s.c.foreground, fontSize: 12 }}>
-              {tab ? tab.label : tr("Choose a terminal")}
+              {tab ? tab.label : tr("choose_a_terminal")}
             </Text>
             <Icon name="ChevronDown" size={12} color={s.c.foregroundMuted} />
           </Pressable>
-          {i === 0 ? <IconBtn s={s} icon="X" label={tr("Leave the split")} size={12} onPress={onExit} /> : null}
+          {i === 0 ? <IconBtn s={s} icon="X" label={tr("leave_the_split")} size={12} onPress={onExit} /> : null}
         </View>
         <View style={{ flex: 1 }} {...{ onFocus: () => setFocusedPane(i) }}>
           {tab?.terminal ? (
@@ -70,7 +70,7 @@ export function SplitView({
             />
           ) : (
             <Pressable onPress={() => setPicking(i)} style={{ flex: 1, alignItems: "center", justifyContent: "center", backgroundColor: s.x.termBg }}>
-              <Text style={s.muted}>{tr("Click to choose an open session")}</Text>
+              <Text style={s.muted}>{tr("click_to_choose_an_open_session")}</Text>
             </Pressable>
           )}
         </View>
@@ -100,7 +100,7 @@ export function SplitView({
       {picker.shown !== null ? (
         <Modal title={`Panneau ${picker.shown + 1}`} open={picker.open} onOpenChange={(o) => !o && setPicking(null)}>
           <Modal.Content>
-            {tabs.length === 0 ? <Text style={s.modal.muted}>{tr("No session open.")}</Text> : null}
+            {tabs.length === 0 ? <Text style={s.modal.muted}>{tr("no_session_open")}</Text> : null}
             {tabs.map((t) => (
               <Pressable
                 key={t.id}
@@ -113,7 +113,7 @@ export function SplitView({
               >
                 <Icon name="SquareTerminal" size={14} color={t.color || s.modal.x.ssh} />
                 <Text style={s.modal.text}>{t.label}</Text>
-                {panes.includes(t.id) ? <Text style={s.modal.small}>{tr("(already displayed)")}</Text> : null}
+                {panes.includes(t.id) ? <Text style={s.modal.small}>{tr("already_displayed")}</Text> : null}
               </Pressable>
             ))}
           </Modal.Content>

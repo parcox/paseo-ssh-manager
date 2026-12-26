@@ -101,7 +101,7 @@ export function isTouchDevice(): boolean {
   }
 }
 
-export function confirmAction(title: string, message: string, destructiveLabel = tr("Confirm")): Promise<boolean> {
+export function confirmAction(title: string, message: string, destructiveLabel = tr("confirm")): Promise<boolean> {
   return askConfirm(title, message, destructiveLabel);
 }
 

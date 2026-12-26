@@ -167,7 +167,7 @@ function Details({ s, m }: { s: Styles; m: MonitorData }) {
         {m.memTotal ? (
           <Gauge
             s={s}
-            label={tr("Memory")}
+            label={tr("memory")}
             pct={(m.memUsed / m.memTotal) * 100}
             detail={`${formatBytes(m.memUsed, 2)} / ${formatBytes(m.memTotal, 2)}`}
           />

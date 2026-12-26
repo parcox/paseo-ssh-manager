@@ -86,15 +86,15 @@ function GenerateModal({ s, open, onClose }: { s: Styles; open: boolean; onClose
   const mutation = useMutation({
     mutationFn: () => generate({ name: name.trim(), type, comment: comment.trim() || undefined, passphrase: pass || undefined, rememberPassphrase: remember }),
     onSuccess: (res) => {
-      toast.show(tr("Key \"{{name}}\" generated", { name: res.key.name }), { variant: "success" });
+      toast.show(tr("key_name_generated", { name: res.key.name }), { variant: "success" });
       void qc.invalidateQueries({ queryKey: KEYS_KEY });
       onClose();
     },
   });
   return (
-    <Modal title={tr("Generate a key pair (MobaKeyGen)")} open={open} onOpenChange={(o) => !o && onClose()}>
+    <Modal title={tr("generate_a_key_pair_mobakeygen")} open={open} onOpenChange={(o) => !o && onClose()}>
       <Modal.Content>
-        <Label s={s}>{tr("Name")}</Label>
+        <Label s={s}>{tr("name")}</Label>
         <Input s={s} value={name} onChange={setName} placeholder="cle-prod" />
         <Label s={s}>Type</Label>
         <Tabs<"ed25519" | "rsa" | "ecdsa">
@@ -102,20 +102,20 @@ function GenerateModal({ s, open, onClose }: { s: Styles; open: boolean; onClose
           value={type}
           onChange={setType}
           options={[
-            { value: "ed25519", label: tr("Ed25519 (recommended)"), icon: "Sparkles" },
+            { value: "ed25519", label: tr("ed25519_recommended"), icon: "Sparkles" },
             { value: "rsa", label: "RSA 4096", icon: "KeyRound" },
             { value: "ecdsa", label: "ECDSA 521", icon: "KeyRound" },
           ]}
         />
-        <Label s={s}>{tr("Comment (visible in authorized_keys)")}</Label>
+        <Label s={s}>{tr("comment_visible_in_authorized_keys")}</Label>
         <Input s={s} value={comment} onChange={setComment} placeholder={`${name || "cle"}@paseo`} />
-        <Label s={s}>{tr("Passphrase (strongly recommended)")}</Label>
+        <Label s={s}>{tr("passphrase_strongly_recommended")}</Label>
         <Input s={s} value={pass} onChange={setPass} secure />
-        <Label s={s}>{tr("Confirm the passphrase")}</Label>
+        <Label s={s}>{tr("confirm_the_passphrase")}</Label>
         <Input s={s} value={pass2} onChange={setPass2} secure />
-        {mismatch && pass2 ? <Text style={[s.small, { color: s.x.red }]}>{tr("The passphrases differ.")}</Text> : null}
+        {mismatch && pass2 ? <Text style={[s.small, { color: s.x.red }]}>{tr("the_passphrases_differ")}</Text> : null}
         {pass ? (
-          <Check s={s} checked={remember} onToggle={() => setRemember(!remember)} label={tr("Remember the passphrase on the Paseo host (for SFTP, monitoring and multi-exec)")} />
+          <Check s={s} checked={remember} onToggle={() => setRemember(!remember)} label={tr("remember_the_passphrase_on_the_paseo_host_for_sftp_monitorin")} />
         ) : null}
         <SecurityNote s={s}>
           La clé est générée directement sur l'hôte Paseo par ssh-keygen et stockée dans un dossier 0700 (fichier 0600). La clé privée n'est
@@ -124,8 +124,8 @@ function GenerateModal({ s, open, onClose }: { s: Styles; open: boolean; onClose
         </SecurityNote>
         {mutation.error ? <ErrorBox s={s} message={errorMessage(mutation.error)} /> : null}
         <View style={[s.row, { gap: 8, justifyContent: "flex-end" }]}>
-          <Btn s={s} label={tr("Cancel")} onPress={onClose} />
-          <Btn s={s} primary icon="KeyRound" label={tr("Generate")} disabled={!name.trim() || mismatch} busy={mutation.isPending} onPress={() => mutation.mutate()} />
+          <Btn s={s} label={tr("cancel")} onPress={onClose} />
+          <Btn s={s} primary icon="KeyRound" label={tr("generate")} disabled={!name.trim() || mismatch} busy={mutation.isPending} onPress={() => mutation.mutate()} />
         </View>
       </Modal.Content>
     </Modal>
@@ -161,7 +161,7 @@ function ImportKeyModal({ s, open, puttygen, onClose }: { s: Styles; open: boole
       }),
     onSuccess: (res) => {
       setText("");
-      toast.show(tr("Key \"{{name}}\" imported ({{type}})", { name: res.key.name, type: res.key.type }), { variant: "success" });
+      toast.show(tr("key_name_imported_type", { name: res.key.name, type: res.key.type }), { variant: "success" });
       void qc.invalidateQueries({ queryKey: KEYS_KEY });
       onClose();
     },
@@ -171,7 +171,7 @@ function ImportKeyModal({ s, open, puttygen, onClose }: { s: Styles; open: boole
     const f = files[0];
     if (!f) return;
     if (f.size > 64 * 1024) {
-      toast.error(tr("This file is too large to be a private key."));
+      toast.error(tr("this_file_is_too_large_to_be_a_private_key"));
       return;
     }
     const bytes = new Uint8Array(await f.slice(0, f.size).arrayBuffer());
@@ -183,21 +183,21 @@ function ImportKeyModal({ s, open, puttygen, onClose }: { s: Styles; open: boole
   };
   const ready = source === "path" ? !!path.trim() : !!text.trim();
   return (
-    <Modal title={tr("Import a private key")} open={open} onOpenChange={(o) => !o && onClose()}>
+    <Modal title={tr("import_a_private_key")} open={open} onOpenChange={(o) => !o && onClose()}>
       <Modal.Content>
         <Tabs<ImportSource>
           s={s}
           value={source}
           onChange={setSource}
           options={[
-            { value: "path", label: tr("Path on the Paseo host"), icon: "HardDrive" },
-            ...(isWeb ? [{ value: "file" as const, label: tr("File from this computer"), icon: "FileUp" }] : []),
-            { value: "paste", label: tr("Paste"), icon: "ClipboardPaste" },
+            { value: "path", label: tr("path_on_the_paseo_host"), icon: "HardDrive" },
+            ...(isWeb ? [{ value: "file" as const, label: tr("file_from_this_computer"), icon: "FileUp" }] : []),
+            { value: "paste", label: tr("paste"), icon: "ClipboardPaste" },
           ]}
         />
         {source === "path" ? (
           <>
-            <Label s={s}>{tr("Private key file present on the Paseo machine")}</Label>
+            <Label s={s}>{tr("private_key_file_present_on_the_paseo_machine")}</Label>
             <Input s={s} value={path} onChange={setPath} placeholder="~/cles/id_rsa ou ~/cles/srv.ppk" mono />
             <SecurityNote s={s}>
               Méthode la plus sûre : la clé ne transite pas par l'application. Copiez-la d'abord sur l'hôte (ex. scp depuis votre PC), elle
@@ -207,7 +207,7 @@ function ImportKeyModal({ s, open, puttygen, onClose }: { s: Styles; open: boole
         ) : null}
         {source === "file" ? (
           <View style={[s.row, { gap: 8 }]}>
-            <Btn s={s} primary icon="FileUp" label={tr("Choose the key (id_rsa, .pem, .ppk)")} onPress={() => void choose()} />
+            <Btn s={s} primary icon="FileUp" label={tr("choose_the_key_id_rsa_pem_ppk")} onPress={() => void choose()} />
             {fileName ? <Text style={s.muted}>{fileName}</Text> : null}
           </View>
         ) : null}
@@ -220,22 +220,22 @@ function ImportKeyModal({ s, open, puttygen, onClose }: { s: Styles; open: boole
             jamais renvoyée ni affichée. Gardez une phrase de passe sur la clé si elle doit transiter.
           </SecurityNote>
         ) : null}
-        <Label s={s}>{tr("Name in the manager")}</Label>
+        <Label s={s}>{tr("name_in_the_manager")}</Label>
         <Input s={s} value={name} onChange={setName} placeholder="cle-mobaxterm" />
-        <Label s={s}>{tr("Key passphrase (if it has one)")}</Label>
+        <Label s={s}>{tr("key_passphrase_if_it_has_one_x")}</Label>
         <Input s={s} value={pass} onChange={setPass} secure />
         {pass ? (
-          <Check s={s} checked={remember} onToggle={() => setRemember(!remember)} label={tr("Remember the passphrase on the Paseo host")} />
+          <Check s={s} checked={remember} onToggle={() => setRemember(!remember)} label={tr("remember_the_passphrase_on_the_paseo_host")} />
         ) : null}
         {!puttygen ? (
-          <Text style={s.small}>{tr("PuTTY keys (.ppk): install puttygen on the host (sudo apt install putty-tools) for automatic conversion.")}</Text>
+          <Text style={s.small}>{tr("putty_keys_ppk_install_puttygen_on_the_host_sudo_apt_install")}</Text>
         ) : (
-          <Text style={s.small}>{tr("PuTTY keys (.ppk) are converted to the OpenSSH format automatically.")}</Text>
+          <Text style={s.small}>{tr("putty_keys_ppk_are_converted_to_the_openssh_format_automatic")}</Text>
         )}
         {mutation.error ? <ErrorBox s={s} message={errorMessage(mutation.error)} /> : null}
         <View style={[s.row, { gap: 8, justifyContent: "flex-end" }]}>
-          <Btn s={s} label={tr("Cancel")} onPress={onClose} />
-          <Btn s={s} primary icon="Import" label={tr("Import")} disabled={!ready} busy={mutation.isPending} onPress={() => mutation.mutate()} />
+          <Btn s={s} label={tr("cancel")} onPress={onClose} />
+          <Btn s={s} primary icon="Import" label={tr("import")} disabled={!ready} busy={mutation.isPending} onPress={() => mutation.mutate()} />
         </View>
       </Modal.Content>
     </Modal>
@@ -269,16 +269,16 @@ function DeployModal({ s, open, keyInfo, servers, initial, onClose }: { s: Style
   const go = async () => {
     if (action === "revoke") {
       const ok = await confirmAction(
-        tr("Revoke the key"),
-        tr("Remove \"{{name}}\" from the ~/.ssh/authorized_keys file of {{length}} server(s)? Other keys are not touched.", { name: keyInfo.name, length: ids.length }),
-        tr("Revoke"),
+        tr("revoke_the_key"),
+        tr("remove_name_from_the_ssh_authorized_keys_file_of_length_serv", { name: keyInfo.name, length: ids.length }),
+        tr("revoke"),
       );
       if (!ok) return;
     }
     mutation.mutate();
   };
   return (
-    <Modal title={tr("Key {{name}} on the servers", { name: keyInfo.name })} open={open} onOpenChange={(o) => !o && onClose()}>
+    <Modal title={tr("key_name_on_the_servers", { name: keyInfo.name })} open={open} onOpenChange={(o) => !o && onClose()}>
       <Modal.Content>
         <Tabs<DeployAction>
           s={s}
@@ -289,16 +289,16 @@ function DeployModal({ s, open, keyInfo, servers, initial, onClose }: { s: Style
           }}
           options={[
             { value: "publish", label: "Publier", icon: "Upload" },
-            { value: "check", label: tr("Verify"), icon: "ShieldQuestion" },
-            { value: "revoke", label: tr("Revoke"), icon: "ShieldX" },
+            { value: "check", label: tr("verify"), icon: "ShieldQuestion" },
+            { value: "revoke", label: tr("revoke"), icon: "ShieldX" },
           ]}
         />
         <Text style={s.muted}>
           {action === "publish"
-            ? tr("Adds the PUBLIC key to ~/.ssh/authorized_keys (creates ~/.ssh with mode 700 and the file with mode 600, no duplicates), then tests a connection with this key only. The session must already be able to connect (password, another key, or an open terminal).")
+            ? tr("adds_the_public_key_to_ssh_authorized_keys_creates_ssh_with")
             : action === "check"
-              ? tr("Tests a connection with this key only (no password, no shared connection).")
-              : tr("Removes only the lines containing this public key. Refused for sessions that connect with this key.")}
+              ? tr("tests_a_connection_with_this_key_only_no_password_no_shared")
+              : tr("removes_only_the_lines_containing_this_public_key_refused_fo")}
         </Text>
         <View style={[s.row, { justifyContent: "space-between" }]}>
           <Text style={[s.muted, { fontWeight: "600" }]}>
@@ -315,7 +315,7 @@ function DeployModal({ s, open, keyInfo, servers, initial, onClose }: { s: Style
                 setSelected(next);
               }}
             />
-            <Btn s={s} compact label={tr("None")} onPress={() => setSelected({})} />
+            <Btn s={s} compact label={tr("none")} onPress={() => setSelected({})} />
           </View>
         </View>
         <View style={{ gap: 2 }}>
@@ -335,17 +335,17 @@ function DeployModal({ s, open, keyInfo, servers, initial, onClose }: { s: Style
           })}
         </View>
         {action === "publish" ? (
-          <Check s={s} checked={setIdentity} onToggle={() => setSetIdentity(!setIdentity)} label={tr("Use this key for these sessions once the connection is verified")} />
+          <Check s={s} checked={setIdentity} onToggle={() => setSetIdentity(!setIdentity)} label={tr("use_this_key_for_these_sessions_once_the_connection_is_verif")} />
         ) : null}
         {mutation.error ? <ErrorBox s={s} message={errorMessage(mutation.error)} /> : null}
         <View style={[s.row, { gap: 8, justifyContent: "flex-end" }]}>
-          <Btn s={s} label={tr("Close")} onPress={onClose} />
+          <Btn s={s} label={tr("close")} onPress={onClose} />
           <Btn
             s={s}
             primary
             danger={action === "revoke"}
             icon={action === "publish" ? "Upload" : action === "check" ? "ShieldQuestion" : "ShieldX"}
-            label={action === "publish" ? "Publier" : action === "check" ? tr("Verify") : tr("Revoke")}
+            label={action === "publish" ? "Publier" : action === "check" ? tr("verify") : tr("revoke")}
             disabled={!ids.length}
             busy={mutation.isPending}
             onPress={() => void go()}
@@ -369,13 +369,13 @@ function PassphraseModal({ s, open, keyInfo, onClose }: { s: Styles; open: boole
   const mutation = useMutation({
     mutationFn: (value: string | null) => set({ id: keyInfo.id, passphrase: value }),
     onSuccess: (_, value) => {
-      toast.show(value ? tr("Passphrase remembered") : tr("Passphrase forgotten"), { variant: "success" });
+      toast.show(value ? tr("passphrase_remembered_2") : tr("passphrase_forgotten"), { variant: "success" });
       void qc.invalidateQueries({ queryKey: KEYS_KEY });
       onClose();
     },
   });
   return (
-    <Modal title={tr("Passphrase of {{name}}", { name: keyInfo.name })} open={open} onOpenChange={(o) => !o && onClose()}>
+    <Modal title={tr("passphrase_of_name", { name: keyInfo.name })} open={open} onOpenChange={(o) => !o && onClose()}>
       <Modal.Content>
         <Text style={s.muted}>
           Mémorisée, elle permet au Sftp, au monitoring et au multi-exec d'utiliser la clé sans terminal ouvert. Elle est vérifiée puis stockée
@@ -385,8 +385,8 @@ function PassphraseModal({ s, open, keyInfo, onClose }: { s: Styles; open: boole
         {mutation.error ? <ErrorBox s={s} message={errorMessage(mutation.error)} /> : null}
         <View style={[s.row, { gap: 8, justifyContent: "flex-end" }]}>
           {keyInfo.passphraseStored ? <Btn s={s} danger icon="Trash2" label="Oublier" onPress={() => mutation.mutate(null)} /> : null}
-          <Btn s={s} label={tr("Cancel")} onPress={onClose} />
-          <Btn s={s} primary icon="Save" label={tr("Verify and remember")} disabled={!pass} busy={mutation.isPending} onPress={() => mutation.mutate(pass)} />
+          <Btn s={s} label={tr("cancel")} onPress={onClose} />
+          <Btn s={s} primary icon="Save" label={tr("verify_and_remember")} disabled={!pass} busy={mutation.isPending} onPress={() => mutation.mutate(pass)} />
         </View>
       </Modal.Content>
     </Modal>
@@ -416,19 +416,19 @@ export function KeyManager({ s, servers }: { s: Styles; servers: readonly Server
 
   const remove = async (k: KeyInfo) => {
     const lines = [
-      tr("Permanently delete the private key \"{{name}}\" ({{type}}, {{fingerprint}}) and its public key?", { name: k.name, type: k.type, fingerprint: k.fingerprint }),
+      tr("permanently_delete_the_private_key_name_type_fingerprint_and", { name: k.name, type: k.type, fingerprint: k.fingerprint }),
       k.source === "ssh-dir"
-        ? tr("WARNING: this file is in the Paseo host's ~/.ssh ({{path}}). Other tools on this machine (git, scripts, other connections) may use it.", { path: k.path })
+        ? tr("warning_this_file_is_in_the_paseo_host_s_ssh_path_other_tool", { path: k.path })
         : "",
-      k.usedBy.length ? tr("Sessions using it (the key will be removed from them): {{p0}}.", { p0: k.usedBy.join(", ") }) : "",
-      tr("Tip: revoke it on the servers first (Revoke button), otherwise it stays authorized in their authorized_keys."),
-      tr("This action cannot be undone."),
+      k.usedBy.length ? tr("sessions_using_it_the_key_will_be_removed_from_them_p0", { p0: k.usedBy.join(", ") }) : "",
+      tr("tip_revoke_it_on_the_servers_first_revoke_button_otherwise_i"),
+      tr("this_action_cannot_be_undone"),
     ].filter(Boolean);
-    if (!(await confirmAction(tr("Delete the key"), lines.join("\n\n"), tr("Delete")))) return;
-    if (k.source === "ssh-dir" && !(await confirmAction(tr("Confirm"), tr("Really delete {{path}}?", { path: k.path }), tr("Yes, delete")))) return;
+    if (!(await confirmAction(tr("delete_the_key"), lines.join("\n\n"), tr("delete")))) return;
+    if (k.source === "ssh-dir" && !(await confirmAction(tr("confirm"), tr("really_delete_path", { path: k.path }), tr("yes_delete")))) return;
     try {
       const res = await del({ id: k.id, detach: true });
-      toast.show(res.detached.length ? tr("Key deleted and removed from: {{p0}}", { p0: res.detached.join(", ") }) : tr("Key deleted"), { variant: "success" });
+      toast.show(res.detached.length ? tr("key_deleted_and_removed_from_p0", { p0: res.detached.join(", ") }) : tr("key_deleted"), { variant: "success" });
       if (openId === k.id) setOpenId(null);
       void qc.invalidateQueries({ queryKey: KEYS_KEY });
       void qc.invalidateQueries({ queryKey: ["ssh-manager", "servers"] });
@@ -440,18 +440,18 @@ export function KeyManager({ s, servers }: { s: Styles; servers: readonly Server
   return (
     <View style={{ flex: 1 }}>
       <View style={[s.row, { gap: 0, paddingHorizontal: 2, backgroundColor: s.x.toolbar, borderBottomWidth: 1, borderBottomColor: s.c.border }]}>
-        <IconBtn s={s} icon="KeyRound" label={tr("Generate a key pair")} color={s.x.star} size={15} onPress={() => setDialog({ kind: "generate" })} />
-        <IconBtn s={s} icon="Import" label={tr("Import a private key")} color={s.x.green} size={15} onPress={() => setDialog({ kind: "import" })} />
-        <IconBtn s={s} icon="RefreshCw" label={tr("Refresh")} color={s.x.green} size={15} onPress={() => void qc.invalidateQueries({ queryKey: KEYS_KEY })} />
+        <IconBtn s={s} icon="KeyRound" label={tr("generate_a_key_pair")} color={s.x.star} size={15} onPress={() => setDialog({ kind: "generate" })} />
+        <IconBtn s={s} icon="Import" label={tr("import_a_private_key")} color={s.x.green} size={15} onPress={() => setDialog({ kind: "import" })} />
+        <IconBtn s={s} icon="RefreshCw" label={tr("refresh")} color={s.x.green} size={15} onPress={() => void qc.invalidateQueries({ queryKey: KEYS_KEY })} />
       </View>
       <View style={{ padding: 8, gap: 6 }}>
         {keys.isLoading ? <ActivityIndicator color={s.c.accent} /> : null}
         {keys.error ? <ErrorBox s={s} message={errorMessage(keys.error)} /> : null}
         {keys.data && list.length === 0 ? (
-          <Empty s={s} icon="KeyRound" text={tr("No key. Generate a key pair or import your MobaXterm / PuTTY private key.")}>
+          <Empty s={s} icon="KeyRound" text={tr("no_key_generate_a_key_pair_or_import_your_mobaxterm_putty_pr")}>
             <View style={[s.row, { gap: 8 }]}>
-              <Btn s={s} primary icon="KeyRound" label={tr("Generate")} onPress={() => setDialog({ kind: "generate" })} />
-              <Btn s={s} icon="Import" label={tr("Import")} onPress={() => setDialog({ kind: "import" })} />
+              <Btn s={s} primary icon="KeyRound" label={tr("generate")} onPress={() => setDialog({ kind: "generate" })} />
+              <Btn s={s} icon="Import" label={tr("import")} onPress={() => setDialog({ kind: "import" })} />
             </View>
           </Empty>
         ) : null}
@@ -471,11 +471,11 @@ export function KeyManager({ s, servers }: { s: Styles; servers: readonly Server
                   <Text style={s.small} numberOfLines={1}>
                     {k.type} {k.bits ? `${k.bits} bits` : ""}
                     {k.source === "ssh-dir" ? "  -  ~/.ssh" : ""}
-                    {k.encrypted ? (k.passphraseStored ? tr("-  passphrase remembered") : tr("-  protected")) : tr("-  no passphrase")}
+                    {k.encrypted ? (k.passphraseStored ? tr("passphrase_remembered") : tr("protected")) : tr("no_passphrase")}
                     {k.usedBy.length ? `  -  ${k.usedBy.length} session(s)` : ""}
                   </Text>
                 </View>
-                <IconBtn s={s} icon="Trash2" label={tr("Delete the key {{name}}", { name: k.name })} color={s.x.red} size={14} onPress={() => void remove(k)} />
+                <IconBtn s={s} icon="Trash2" label={tr("delete_the_key_name", { name: k.name })} color={s.x.red} size={14} onPress={() => void remove(k)} />
                 <Icon name={open ? "ChevronUp" : "ChevronDown"} size={14} color={s.c.foregroundMuted} />
               </Pressable>
               {open ? (
@@ -489,24 +489,24 @@ export function KeyManager({ s, servers }: { s: Styles; servers: readonly Server
                   {k.usedBy.length ? <Text style={s.small}>Utilisée par : {k.usedBy.join(", ")}</Text> : null}
                   {!k.encrypted ? (
                     <Text style={[s.small, { color: s.c.statusWarning }]}>
-                      {tr("Key without a passphrase: anyone who reads this file can connect. Prefer a protected key.")}
+                      {tr("key_without_a_passphrase_anyone_who_reads_this_file_can_conn")}
                     </Text>
                   ) : null}
                   <View style={[s.row, { gap: 6, flexWrap: "wrap" }]}>
                     <Btn s={s} compact primary icon="Upload" label="Publier" onPress={() => setDialog({ kind: "deploy", key: k, action: "publish" })} />
-                    <Btn s={s} compact icon="ShieldQuestion" label={tr("Verify")} onPress={() => setDialog({ kind: "deploy", key: k, action: "check" })} />
-                    <Btn s={s} compact icon="ShieldX" label={tr("Revoke")} onPress={() => setDialog({ kind: "deploy", key: k, action: "revoke" })} />
+                    <Btn s={s} compact icon="ShieldQuestion" label={tr("verify")} onPress={() => setDialog({ kind: "deploy", key: k, action: "check" })} />
+                    <Btn s={s} compact icon="ShieldX" label={tr("revoke")} onPress={() => setDialog({ kind: "deploy", key: k, action: "revoke" })} />
                     <Btn
                       s={s}
                       compact
                       icon="Copy"
-                      label={tr("Copy public key")}
-                      onPress={() => void copyText(k.publicKey).then(() => toast.show(tr("Public key copied")))}
+                      label={tr("copy_public_key")}
+                      onPress={() => void copyText(k.publicKey).then(() => toast.show(tr("public_key_copied")))}
                     />
                     {k.encrypted ? (
-                      <Btn s={s} compact icon="LockKeyhole" label={k.passphraseStored ? tr("Remembered") : tr("Remember the passphrase")} onPress={() => setDialog({ kind: "passphrase", key: k })} />
+                      <Btn s={s} compact icon="LockKeyhole" label={k.passphraseStored ? tr("remembered") : tr("remember_the_passphrase")} onPress={() => setDialog({ kind: "passphrase", key: k })} />
                     ) : null}
-                    <Btn s={s} compact danger icon="Trash2" label={tr("Delete")} onPress={() => void remove(k)} />
+                    <Btn s={s} compact danger icon="Trash2" label={tr("delete")} onPress={() => void remove(k)} />
                   </View>
                 </View>
               ) : null}

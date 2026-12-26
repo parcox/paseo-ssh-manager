@@ -24,7 +24,7 @@ interface ConfirmRequest {
 const requestStore = createStore<ConfirmRequest | null>(null);
 let nextId = 1;
 
-export function askConfirm(title: string, message: string, confirmLabel = tr("Confirm"), onDontAsk?: () => void): Promise<boolean> {
+export function askConfirm(title: string, message: string, confirmLabel = tr("confirm"), onDontAsk?: () => void): Promise<boolean> {
   return new Promise((resolve) => {
     const previous = requestStore.get();
     previous?.resolve(false);
@@ -69,10 +69,10 @@ export function ConfirmHost({ s }: { s: Styles }) {
           </Text>
         ))}
         {shown.onDontAsk ? (
-          <Check s={s.modal} checked={dontAsk} onToggle={() => setDontAsk(!dontAsk)} label={tr("Do not ask again (can be re-enabled in the plugin settings)")} />
+          <Check s={s.modal} checked={dontAsk} onToggle={() => setDontAsk(!dontAsk)} label={tr("do_not_ask_again_can_be_re_enabled_in_the_plugin_settings")} />
         ) : null}
         <View style={[s.modal.row, { gap: 8, justifyContent: "flex-end" }]}>
-          <Btn s={s.modal} label={tr("Cancel")} onPress={() => answer(false)} />
+          <Btn s={s.modal} label={tr("cancel")} onPress={() => answer(false)} />
           <Btn s={s.modal} primary icon="Check" label={shown.confirmLabel} onPress={() => answer(true)} />
         </View>
       </Modal.Content>

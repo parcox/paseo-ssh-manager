@@ -75,7 +75,7 @@ export function ServerFormModal({
   const refresh = useRefreshServers();
   const toast = useToast();
   const [tab, setTab] = useState<FormTab>("basic");
-  const [name, setName] = useState(server ? (duplicate ? tr("{{name}} (copy)", { name: server.name }) : server.name) : "");
+  const [name, setName] = useState(server ? (duplicate ? tr("name_copy", { name: server.name }) : server.name) : "");
   const [host, setHost] = useState(server?.host ?? "");
   const [port, setPort] = useState(server?.port ? String(server.port) : "22");
   const [specifyUser, setSpecifyUser] = useState(!!server?.user || !server);
@@ -97,7 +97,7 @@ export function ServerFormModal({
   const mutation = useMutation({
     mutationFn: () => {
       const p = port.trim() ? Number(port) : undefined;
-      if (p !== undefined && (!Number.isInteger(p) || p < 1 || p > 65535)) throw new Error(tr("Invalid port"));
+      if (p !== undefined && (!Number.isInteger(p) || p < 1 || p > 65535)) throw new Error(tr("invalid_port"));
       return save({
         id: editing?.id,
         name: name.trim() || (specifyUser && user.trim() ? `${user.trim()}@${host.trim()}` : host.trim()),
@@ -117,13 +117,13 @@ export function ServerFormModal({
       });
     },
     onSuccess: () => {
-      toast.show(editing ? tr("Session updated") : tr("Session created"), { variant: "success" });
+      toast.show(editing ? tr("session_updated") : tr("session_created"), { variant: "success" });
       refresh();
       onClose();
     },
   });
 
-  const title = editing ? tr("Session settings: {{name}}", { name: editing.name }) : tr("Session settings");
+  const title = editing ? tr("session_settings_name", { name: editing.name }) : tr("session_settings");
 
   return (
     <Modal title={title} open={open} onOpenChange={(o) => !o && onClose()}>
@@ -155,9 +155,9 @@ export function ServerFormModal({
           value={tab}
           onChange={setTab}
           options={[
-            { value: "basic", label: tr("Basic SSH settings"), icon: "Settings" },
-            { value: "advanced", label: tr("Advanced SSH settings"), icon: "Wrench" },
-            { value: "network", label: tr("Network"), icon: "Network" },
+            { value: "basic", label: tr("basic_ssh_settings"), icon: "Settings" },
+            { value: "advanced", label: tr("advanced_ssh_settings"), icon: "Wrench" },
+            { value: "network", label: tr("network"), icon: "Network" },
             { value: "bookmark", label: "Favori", icon: "Star" },
           ]}
         />
@@ -165,9 +165,9 @@ export function ServerFormModal({
         {tab === "basic" ? (
           <View style={{ gap: 12 }}>
             <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 12, alignItems: "flex-end" }}>
-              <Field s={s} label={tr("Remote host *")} value={host} onChange={setHost} placeholder={tr("192.168.1.10 or a ~/.ssh/config alias")} />
+              <Field s={s} label={tr("remote_host")} value={host} onChange={setHost} placeholder={tr("m_192_168_1_10_or_a_ssh_config_alias")} />
               <View style={{ gap: 4, flexGrow: 1, flexBasis: 220 }}>
-                <Check s={s} checked={specifyUser} onToggle={() => setSpecifyUser(!specifyUser)} label={tr("Specify the user")} />
+                <Check s={s} checked={specifyUser} onToggle={() => setSpecifyUser(!specifyUser)} label={tr("specify_the_user")} />
                 <TextInput
                   value={user}
                   onChangeText={setUser}
@@ -190,10 +190,10 @@ export function ServerFormModal({
         {tab === "advanced" ? (
           <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 12 }}>
             <View style={{ gap: 6, flexBasis: "100%" }}>
-              <Field s={s} label={tr("Private key (path on the Paseo host)")} value={identityFile} onChange={setIdentityFile} placeholder="~/.ssh/id_ed25519" />
+              <Field s={s} label={tr("private_key_path_on_the_paseo_host")} value={identityFile} onChange={setIdentityFile} placeholder="~/.ssh/id_ed25519" />
               {(keys.data?.keys ?? []).length ? (
                 <View style={[s.row, { gap: 6, flexWrap: "wrap" }]}>
-                  <Text style={s.small}>{tr("Key vault:")}</Text>
+                  <Text style={s.small}>{tr("key_vault")}</Text>
                   {(keys.data?.keys ?? []).map((k) => (
                     <Pressable
                       key={k.id}
@@ -204,46 +204,46 @@ export function ServerFormModal({
                       <Text style={s.small}>{k.name}</Text>
                     </Pressable>
                   ))}
-                  {identityFile ? <Btn s={s} compact label={tr("None")} onPress={() => setIdentityFile("")} /> : null}
+                  {identityFile ? <Btn s={s} compact label={tr("none")} onPress={() => setIdentityFile("")} /> : null}
                 </View>
               ) : (
-                <Text style={s.small}>{tr("Add your keys in the Keys tab (key icon in the left bar).")}</Text>
+                <Text style={s.small}>{tr("add_your_keys_in_the_keys_tab_key_icon_in_the_left_bar")}</Text>
               )}
             </View>
             <Field
               s={s}
-              label={editing?.hasPassword ? tr("Password (saved, empty = unchanged)") : tr("Password (optional)")}
+              label={editing?.hasPassword ? tr("password_saved_empty_unchanged") : tr("password_optional")}
               value={password}
               onChange={setPassword}
               secure
-              hint={tr("Stored on the Paseo host (file 0600) and passed to ssh through SSH_ASKPASS. A key is still preferable.")}
+              hint={tr("stored_on_the_paseo_host_file_0600_and_passed_to_ssh_through")}
             />
-            <Field s={s} label={tr("Start folder (cd on connect)")} value={startDir} onChange={setStartDir} placeholder="~/projets" />
+            <Field s={s} label={tr("start_folder_cd_on_connect")} value={startDir} onChange={setStartDir} placeholder="~/projets" />
             <Field
               s={s}
-              label={tr("Startup command (Execute command)")}
+              label={tr("startup_command_execute_command")}
               value={startCommand}
               onChange={setStartCommand}
               placeholder="htop   ou   tmux attach || tmux"
-              hint={tr("Runs after connecting, then the shell stays open.")}
+              hint={tr("runs_after_connecting_then_the_shell_stays_open")}
             />
-            <Field s={s} label={tr("Extra ssh options")} value={extraArgs} onChange={setExtraArgs} placeholder="-C -X -o ServerAliveCountMax=5" />
+            <Field s={s} label={tr("extra_ssh_options")} value={extraArgs} onChange={setExtraArgs} placeholder="-C -X -o ServerAliveCountMax=5" />
             <View style={{ gap: 6, flexBasis: "100%" }}>
               <Check
                 s={s}
                 checked={autoReconnect}
                 onToggle={() => setAutoReconnect(!autoReconnect)}
-                label={tr("Auto-reconnect if the session drops (network, server reboot)")}
+                label={tr("auto_reconnect_if_the_session_drops_network_server_reboot")}
               />
               <Check
                 s={s}
                 checked={logSession}
                 onToggle={() => setLogSession(!logSession)}
-                label={tr("Automatically record every session in a log (.log)")}
+                label={tr("automatically_record_every_session_in_a_log_log")}
               />
             </View>
             {editing?.hasPassword ? (
-              <Check s={s} checked={removePassword} onToggle={() => setRemovePassword(!removePassword)} label={tr("Delete the saved password")} />
+              <Check s={s} checked={removePassword} onToggle={() => setRemovePassword(!removePassword)} label={tr("delete_the_saved_password")} />
             ) : null}
           </View>
         ) : null}
@@ -258,8 +258,8 @@ export function ServerFormModal({
         {tab === "bookmark" ? (
           <View style={{ gap: 12 }}>
             <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 12 }}>
-              <Field s={s} label={tr("Session name")} value={name} onChange={setName} placeholder={host || "web-01 (Prod)"} />
-              <Field s={s} label={tr("Folder (subfolders with /)")} value={group} onChange={setGroup} placeholder={groups[0] ?? "Prod/Web"} />
+              <Field s={s} label={tr("session_name")} value={name} onChange={setName} placeholder={host || "web-01 (Prod)"} />
+              <Field s={s} label={tr("folder_subfolders_with")} value={group} onChange={setGroup} placeholder={groups[0] ?? "Prod/Web"} />
             </View>
             {groups.length ? (
               <View style={[s.row, { gap: 6, flexWrap: "wrap" }]}>
@@ -296,7 +296,7 @@ export function ServerFormModal({
 
         {mutation.error ? <ErrorBox s={s} message={errorMessage(mutation.error)} /> : null}
         <View style={[s.row, { gap: 8, justifyContent: "flex-end" }]}>
-          <Btn s={s} label={tr("Cancel")} icon="X" onPress={onClose} />
+          <Btn s={s} label={tr("cancel")} icon="X" onPress={onClose} />
           <Btn s={s} primary icon="Check" label="OK" disabled={!host.trim()} busy={mutation.isPending} onPress={() => mutation.mutate()} />
         </View>
       </Modal.Content>
@@ -315,19 +315,19 @@ export function ImportModal({ s, open, onClose }: { s: Styles; open: boolean; on
   const mutation = useMutation({
     mutationFn: () => doImport({ aliases: Object.keys(selected).filter((k) => selected[k]) }),
     onSuccess: (res) => {
-      toast.show(tr("{{imported}} session(s) imported", { imported: res.imported }), { variant: "success" });
+      toast.show(tr("imported_session_s_imported", { imported: res.imported }), { variant: "success" });
       refresh();
       onClose();
     },
   });
   const candidates = query.data?.candidates ?? [];
   return (
-    <Modal title={tr("Import from ~/.ssh/config")} open={open} onOpenChange={(o) => !o && onClose()}>
+    <Modal title={tr("import_from_ssh_config")} open={open} onOpenChange={(o) => !o && onClose()}>
       <Modal.Content>
         {query.isLoading ? <Text style={s.muted}>Lecture...</Text> : null}
         {query.error ? <ErrorBox s={s} message={errorMessage(query.error)} /> : null}
         {!query.isLoading && candidates.length === 0 ? (
-          <Text style={s.muted}>{tr("No host found in ~/.ssh/config on the Paseo host.")}</Text>
+          <Text style={s.muted}>{tr("no_host_found_in_ssh_config_on_the_paseo_host")}</Text>
         ) : null}
         {candidates.map((c) => (
           <View key={c.alias} style={[s.row, { gap: 8, opacity: c.alreadyImported ? 0.5 : 1 }]}>
@@ -340,19 +340,19 @@ export function ImportModal({ s, open, onClose }: { s: Styles; open: boolean; on
               <Text style={s.text}>{c.alias}</Text>
               <Text style={s.small}>
                 {[c.user ? `${c.user}@` : "", c.hostName ?? c.alias, c.port ? `:${c.port}` : "", c.jumpHost ? `  via ${c.jumpHost}` : ""].join("")}
-                {c.alreadyImported ? tr("(already imported)") : ""}
+                {c.alreadyImported ? tr("already_imported") : ""}
               </Text>
             </View>
           </View>
         ))}
         {mutation.error ? <ErrorBox s={s} message={errorMessage(mutation.error)} /> : null}
         <View style={[s.row, { gap: 8, justifyContent: "flex-end" }]}>
-          <Btn s={s} label={tr("Cancel")} onPress={onClose} />
+          <Btn s={s} label={tr("cancel")} onPress={onClose} />
           <Btn
             s={s}
             primary
             icon="Download"
-            label={tr("Import")}
+            label={tr("import")}
             disabled={!Object.values(selected).some(Boolean)}
             busy={mutation.isPending}
             onPress={() => mutation.mutate()}

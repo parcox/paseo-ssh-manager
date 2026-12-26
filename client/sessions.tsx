@@ -127,7 +127,7 @@ export function Sessions(props: SessionsProps) {
   const filtering = filter.trim().length > 0;
 
   const remove = async (server: Server) => {
-    if (!(await confirmAction(tr("Delete the session"), tr("Delete the session \"{{name}}\"?", { name: server.name }), tr("Delete")))) return;
+    if (!(await confirmAction(tr("delete_the_session"), tr("delete_the_session_name", { name: server.name }), tr("delete")))) return;
     try {
       await del({ id: server.id });
       refresh();
@@ -245,10 +245,10 @@ export function Sessions(props: SessionsProps) {
           </Text>
         )}
         {touch ? (
-          <IconBtn s={s} icon="EllipsisVertical" label={tr("Session menu")} size={20} onPress={() => setMenu({ kind: "server", server })} />
+          <IconBtn s={s} icon="EllipsisVertical" label={tr("session_menu")} size={20} onPress={() => setMenu({ kind: "server", server })} />
         ) : active ? (
           <View style={[s.row, { gap: 0 }]}>
-            <IconBtn s={s} icon="Play" label={tr("Open the session")} size={13} color={s.x.green} onPress={() => props.onTerminal({ id: server.id })} />
+            <IconBtn s={s} icon="Play" label={tr("open_the_session")} size={13} color={s.x.green} onPress={() => props.onTerminal({ id: server.id })} />
             <IconBtn s={s} icon="EllipsisVertical" label="Menu" size={13} onPress={() => setMenu({ kind: "server", server })} />
           </View>
         ) : null}
@@ -260,35 +260,35 @@ export function Sessions(props: SessionsProps) {
     if (m.kind === "folder") {
       const list = allServers(m.node);
       return [
-        { icon: "Play", label: tr("Open all sessions of the folder ({{length}})", { length: list.length }), color: s.x.green, fn: () => list.forEach((x) => props.onTerminal({ id: x.id })) },
-        { icon: "Plus", label: tr("New session in this folder"), fn: () => dialogStore.set({ kind: "new", group: m.node.path }) },
+        { icon: "Play", label: tr("open_all_sessions_of_the_folder_length", { length: list.length }), color: s.x.green, fn: () => list.forEach((x) => props.onTerminal({ id: x.id })) },
+        { icon: "Plus", label: tr("new_session_in_this_folder"), fn: () => dialogStore.set({ kind: "new", group: m.node.path }) },
       ];
     }
     const server = m.server;
     const st = statuses[server.id];
     const items = [
-      { icon: "Play", label: tr("Run (open the session)"), color: s.x.green, fn: () => props.onTerminal({ id: server.id }) },
-      { icon: "FolderTree", label: tr("Browse files (SFTP)"), color: s.x.orange, fn: () => props.onFiles(server.id) },
+      { icon: "Play", label: tr("run_open_the_session"), color: s.x.green, fn: () => props.onTerminal({ id: server.id }) },
+      { icon: "FolderTree", label: tr("browse_files_sftp"), color: s.x.orange, fn: () => props.onFiles(server.id) },
       { icon: "Activity", label: "Monitoring", fn: () => props.onMonitor(server.id) },
-      { icon: "Pencil", label: tr("Edit the session"), fn: () => dialogStore.set({ kind: "edit", server }) },
-      { icon: "CopyPlus", label: tr("Duplicate the session"), fn: () => dialogStore.set({ kind: "duplicate", server }) },
+      { icon: "Pencil", label: tr("edit_the_session"), fn: () => dialogStore.set({ kind: "edit", server }) },
+      { icon: "CopyPlus", label: tr("duplicate_the_session"), fn: () => dialogStore.set({ kind: "duplicate", server }) },
       {
         icon: "Clipboard",
-        label: tr("Copy the ssh command"),
-        fn: () => void copyText(`ssh ${server.port ? `-p ${server.port} ` : ""}${server.user ? `${server.user}@` : ""}${server.host}`).then(() => toast.show(tr("Copied"))),
+        label: tr("copy_the_ssh_command"),
+        fn: () => void copyText(`ssh ${server.port ? `-p ${server.port} ` : ""}${server.user ? `${server.user}@` : ""}${server.host}`).then(() => toast.show(tr("copied"))),
       },
     ];
     if (st?.connected) {
-      items.push({ icon: "Unplug", label: tr("Close the shared connection"), fn: () => void disconnect({ id: server.id }).then(refresh) });
+      items.push({ icon: "Unplug", label: tr("close_the_shared_connection"), fn: () => void disconnect({ id: server.id }).then(refresh) });
     }
-    items.push({ icon: "Trash2", label: tr("Delete the session"), color: s.x.red, fn: () => void remove(server) });
+    items.push({ icon: "Trash2", label: tr("delete_the_session"), color: s.x.red, fn: () => void remove(server) });
     return items;
   };
 
   return (
     <View>
       {servers.length === 0 ? (
-        <Empty s={s} icon="Star" text={tr("No sessions. Create one or import your MobaXterm sessions.")} />
+        <Empty s={s} icon="Star" text={tr("no_sessions_create_one_or_import_your_mobaxterm_sessions")} />
       ) : (
         renderFolder(tree, 0)
       )}
