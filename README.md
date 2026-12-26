@@ -14,6 +14,15 @@
 
 </div>
 
+> **Fork note.** This repository is a fork of
+> [LadysKillr/paseo-ssh-manager](https://github.com/LadysKillr/paseo-ssh-manager) that adds runtime
+> translations. The UI ships **English (default)** and **French**, and follows the Paseo app language
+> (Settings → Language); switching language updates the plugin without reloading it. The plugin id is
+> `ssh-manager-i18n`, so it can be installed next to the original without a registration collision.
+> Messages live in `client/locales/en.json` and `client/locales/fr.json`: add a locale by dropping a JSON
+> file next to them and listing it in `client/i18n.tsx`. Server-side SSH and SFTP error messages are
+> English only, since the daemon has no locale.
+
 SSH Manager is a [Paseo](https://github.com/getpaseo/paseo) plugin that brings the day-to-day tools of
 MobaXterm to Paseo: a session tree with all your servers, full xterm-emulated terminals, an Sftp file
 browser, MultiExec, server monitoring, SSH key management and tunnels. It works in the desktop app, in the

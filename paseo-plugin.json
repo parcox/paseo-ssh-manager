@@ -1,9 +1,9 @@
 {
-  "id": "ssh-manager",
+  "id": "ssh-manager-i18n",
   "name": "SSH Manager",
-  "description": "MobaXterm-style SSH: all your servers on one page, native terminals, file browser, multi-exec and live monitoring.",
+  "description": "MobaXterm-style SSH in English (and French): servers on one page, native terminals, file browser, multi-exec and live monitoring.",
   "media": [],
   "requirements": {
-    "paseo": ">=0.15.0"
+    "paseo": ">=0.22.0"
   }
 }
